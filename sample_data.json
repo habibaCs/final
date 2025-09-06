@@ -1,0 +1,41 @@
+[
+  {
+    "model": "menu.item",
+    "pk": 1,
+    "fields": {
+      "name": "Cheese Pizza",
+      "price": "9.99",
+      "description": "Classic cheese pizza with mozzarella.",
+      "image": "menu_images/pizza.jpg"
+    }
+  },
+  {
+    "model": "menu.item",
+    "pk": 2,
+    "fields": {
+      "name": "Beef Burger",
+      "price": "7.49",
+      "description": "Beef burger with lettuce and tomato.",
+      "image": "menu_images/burger.jpg"
+    }
+  },
+  {
+    "model": "menu.item",
+    "pk": 3,
+    "fields": {
+      "name": "Pasta Alfredo",
+      "price": "11.50",
+      "description": "Creamy Alfredo pasta with chicken.",
+      "image": "menu_images/pasta.jpg"
+    }
+  },
+  {
+    "model": "customers.customer",
+    "pk": 1,
+    "fields": {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "123456789"
+    }
+  }
+]

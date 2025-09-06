@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+  overflow-x: hidden;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    .sidebar {
+  width: 240px;
+      min-height: 100vh;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+    }
+    .hover-card { transition: transform .18s ease, box-shadow .18s ease; }
+    .hover-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    .nav-link.active { font-weight: 600; }
+    .decor-bg {
+      position: absolute;
+      right: -200px;
+      top: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.25), transparent 30%),
+                  radial-gradient(circle at 70% 70%, rgba(16,185,129,0.18), transparent 30%);
+      filter: blur(40px);
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="decor-bg" aria-hidden="true"></div>
+<div class="d-flex">
+  <aside class="sidebar p-3 pe-4" style="width:260px; z-index:1;">
+    <div class="text-center mb-4">
+      <h3 class="mb-0"><i class="fa-solid fa-utensils"></i> Resto</h3>
+      <small class="text-muted">Management</small>
+    </div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="/dashboard/"><i class="fa-solid fa-chart-simple me-2"></i> Dashboard</a>
+      <a class="nav-link" href="/"><i class="fa-solid fa-list-check me-2"></i> Menu</a>
+      <a class="nav-link" href="/orders/"><i class="fa-solid fa-receipt me-2"></i> Orders</a>
+      <a class="nav-link" href="/customers/"><i class="fa-solid fa-users me-2"></i> Customers</a>
+      <a class="nav-link" href="/admin/"><i class="fa-solid fa-gears me-2"></i> Admin</a>
+    </nav>
+  </aside>
+  <main class="flex-grow-1" style="z-index:1;">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Restaurant Dashboard</span>
+        <div class="d-flex align-items-center">
+          <div class="me-3 text-muted small">🍽️ Welcome to Resto Dashboard</div>
+          <button class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-bell"></i></button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid position-relative" style="padding:24px;">
+      {% block content %}{% endblock %}
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

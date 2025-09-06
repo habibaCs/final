@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h2>New Order</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <h4>Items</h4>
+        {{ formset.management_form }}
+        <table class="table">
+            <thead><tr><th>Item</th><th>Qty</th><th>Remove</th></tr></thead>
+            <tbody>
+            {% for form in formset.forms %}
+            <tr>
+                <td>{{ form.item }}</td>
+                <td>{{ form.quantity }}</td>
+                <td>{% if form.instance.pk %}{{ form.DELETE }}{% else %}{{ form.DELETE }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <button class="btn btn-success">Create Order</button>
+        <a href="{% url 'orders:index' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
